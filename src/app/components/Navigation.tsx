@@ -12,7 +12,7 @@ export function Navigation() {
 
   const navItems = [
     { path: '/', label: t.nav.home },
-    { path: '/cultural-creative', label: t.nav.culturalCreative },
+    { path: '/cultural-creative', label: t.nav.culturalCreativeNav },
     { path: '/industrial-design', label: t.nav.industrialDesign },
     { path: '/team', label: t.nav.team },
     { path: '/cultural-creative-order', label: t.nav.culturalCreativeOrder },

@@ -1,123 +1,131 @@
-import { useState } from 'react';
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Heart, Gift, Palette, Filter } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PageEnding } from '../components/PageEnding';
 import { SEOHead } from '../components/SEOHead';
-import woodenOrnamentImage from 'figma:asset/b33b5971bd9d87f2a8a69857bf1dc193ae649504.png';
-import culturalTourismImage from 'figma:asset/b35557f19bb0942c4c84875a0d5c72304ebb8567.png';
-import ceramicTeaSetImage from 'figma:asset/fddeea5dcda6ac6afe89d3ac32d79e9a4f40a81c.png';
-import penHolderImage from '../imports/无手机支架笔筒渲染.bip.290.png';
-import heritageCraftImage from '../../imports/_____03.png';
-import smartElectronicsImage from '../../imports/CTA___AI________.png';
-import candleHolderImage from '../imports/燭臺效果圖01.png';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 
 export function CulturalCreative() {
-  const [activeFilter, setActiveFilter] = useState('all');
   const { language } = useLanguage();
   const t = translations[language];
 
-  const categories = [
-    { id: 'all', label: t.cultural.filterAll },
-    { id: 'gift', label: t.cultural.filterGift },
-    { id: 'derivative', label: t.cultural.filterDerivative },
-    { id: 'custom', label: t.cultural.filterCustom },
-    { id: 'cultural-tourism', label: t.cultural.filterCulturalTourism },
-    { id: 'heritage', label: t.cultural.filterHeritage },
-    { id: 'electronics', label: t.cultural.filterElectronics },
-  ];
-
-  const products = [
+  const cooperationCards = [
     {
       id: 1,
-      name: t.cultural.product1Name,
-      category: 'gift',
-      image: ceramicTeaSetImage,
-      description: t.cultural.product1Desc,
+      color: '#FF7A30',
+      badgeBg: 'rgba(255,122,48,.10)',
+      title: t.cultural.coop1Title,
+      badge: t.cultural.coop1Badge,
+      highlight: t.cultural.coop1Highlight,
+      description: t.cultural.coop1Desc,
+      note: t.cultural.coop1Note,
+      steps: [t.cultural.coop1Step1, t.cultural.coop1Step2, t.cultural.coop1Step3],
     },
     {
       id: 2,
-      name: t.cultural.product2Name,
-      category: 'derivative',
-      image: woodenOrnamentImage,
-      description: t.cultural.product2Desc,
+      color: '#00B894',
+      badgeBg: 'rgba(0,184,148,.10)',
+      title: t.cultural.coop2Title,
+      badge: t.cultural.coop2Badge,
+      highlight: t.cultural.coop2Highlight,
+      description: t.cultural.coop2Desc,
+      note: t.cultural.coop2Note,
+      steps: [
+        t.cultural.coop2Step1,
+        t.cultural.coop2Step2,
+        t.cultural.coop2Step3,
+        t.cultural.coop2Step4,
+      ],
     },
     {
       id: 3,
-      name: t.cultural.product3Name,
-      category: 'custom',
-      image: 'https://images.unsplash.com/photo-1625552187571-7ee60ac43d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBnaWZ0fGVufDF8fHx8MTc2NTQzNTEzNHww&ixlib=rb-4.1.0&q=80&w=1080',
-      description: t.cultural.product3Desc,
-      link: '/corporate-gift-shop',
-    },
-    {
-      id: 5,
-      name: t.cultural.product5Name,
-      category: 'cultural-tourism',
-      image: penHolderImage,
-      description: t.cultural.product5Desc,
-      link: '/cultural-products',
-    },
-    {
-      id: 6,
-      name: t.cultural.product6Name,
-      category: 'derivative',
-      image: candleHolderImage,
-      description: t.cultural.product6Desc,
-    },
-    {
-      id: 7,
-      name: t.cultural.product7Name,
-      category: 'heritage',
-      image: heritageCraftImage,
-      description: t.cultural.product7Desc,
-      link: '/heritage-craft',
-    },
-    {
-      id: 8,
-      name: t.cultural.product8Name,
-      category: 'electronics',
-      image: smartElectronicsImage,
-      description: t.cultural.product8Desc,
+      color: '#0066CC',
+      badgeBg: 'rgba(0,102,204,.10)',
+      title: t.cultural.coop3Title,
+      badge: t.cultural.coop3Badge,
+      highlight: t.cultural.coop3Highlight,
+      description: t.cultural.coop3Desc,
+      note: t.cultural.coop3Note,
+      steps: [
+        t.cultural.coop3Step1,
+        t.cultural.coop3Step2,
+        t.cultural.coop3Step3,
+        t.cultural.coop3Step4,
+      ],
     },
   ];
 
-  const filteredProducts =
-    activeFilter === 'all'
-      ? products
-      : products.filter((p) => p.category === activeFilter);
+  const cooperationModels = [
+    {
+      num: '01',
+      color: '#FF7A30',
+      name: t.cultural.model1Name,
+      tag: t.cultural.model1Tag,
+      lead: t.cultural.model1Lead,
+      items: [
+        { k: t.cultural.model1Item1K, v: t.cultural.model1Item1V },
+        { k: t.cultural.model1Item2K, v: t.cultural.model1Item2V },
+        { k: t.cultural.model1Item3K, v: t.cultural.model1Item3V },
+      ],
+    },
+    {
+      num: '02',
+      color: '#00B894',
+      name: t.cultural.model2Name,
+      tag: t.cultural.model2Tag,
+      lead: t.cultural.model2Lead,
+      items: [
+        { k: t.cultural.model2Item1K, v: t.cultural.model2Item1V },
+        { k: t.cultural.model2Item2K, v: t.cultural.model2Item2V },
+        { k: t.cultural.model2Item3K, v: t.cultural.model2Item3V },
+        { k: t.cultural.model2Item4K, v: t.cultural.model2Item4V },
+      ],
+    },
+    {
+      num: '03',
+      color: '#0066CC',
+      name: t.cultural.model3Name,
+      tag: t.cultural.model3Tag,
+      lead: t.cultural.model3Lead,
+      items: [
+        { k: t.cultural.model3Item1K, v: t.cultural.model3Item1V },
+        { k: t.cultural.model3Item2K, v: t.cultural.model3Item2V },
+        { k: t.cultural.model3Item3K, v: t.cultural.model3Item3V },
+      ],
+    },
+  ];
 
   const designProcess = [
     {
       step: 1,
       title: t.cultural.step1Title,
-      description: t.cultural.step1Desc,
     },
     {
       step: 2,
       title: t.cultural.step2Title,
-      description: t.cultural.step2Desc,
     },
     {
       step: 3,
       title: t.cultural.step3Title,
-      description: t.cultural.step3Desc,
     },
     {
       step: 4,
       title: t.cultural.step4Title,
-      description: t.cultural.step4Desc,
     },
   ];
 
   return (
     <div className="min-h-screen">
-      <SEOHead 
-        title="文创产品设计 - 墨方智能科技"
-        description="墨方智能科技文创产品设计服务，提供文创礼品、景区城市文创、企业定制、艺术收藏品等设计制作一体化服务，传统工艺与现代美学结合。"
-        keywords="文创产品,文创设计,文创礼品,景区城市文创,企业定制,艺术收藏品,中山文创"
+      <SEOHead
+        title={language === 'zh' ? '文创合作 - 墨方智能科技' : 'Cultural Creative Cooperation - Mofang Tech'}
+        description={language === 'zh'
+          ? '墨方智能科技文创合作页面，提供三种合作模式：景区联合开发寄售、线上城市文创设计专利制作批发、海外买手授权，传统工艺与现代美学结合。'
+          : 'Mofang Tech cultural creative cooperation: scenic area joint development and consignment, online city cultural creative design, patent and production wholesale, and overseas buyer authorization.'}
+        keywords={language === 'zh'
+          ? '文创合作,景区合作,城市文创,海外买手授权,文创产品定制,文创设计,墨方智能科技'
+          : 'cultural creative cooperation,scenic area cooperation,city cultural creative,overseas buyer authorization,cultural products,Mofang Tech'}
         path="/cultural-creative"
       />
       {/* Hero Section */}
@@ -142,73 +150,109 @@ export function CulturalCreative() {
         </div>
       </section>
 
-      {/* Filter Section */}
-      <section className="py-8 bg-white border-b">
+      {/* Three Cooperation Models */}
+      <section className="py-10 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between flex-wrap gap-4">
-            <div className="flex items-center gap-2 text-gray-600">
-              <Filter size={20} />
-              <span>{language === 'zh' ? '分类筛选：' : 'Filter:'}</span>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              {categories.map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => setActiveFilter(cat.id)}
-                  className={`px-4 py-2 rounded-lg transition-colors ${
-                    activeFilter === cat.id
-                      ? 'bg-[#FF7A30] text-white'
-                      : 'bg-[#F5F5F7] text-[#2C2C2C] hover:bg-[#FF7A30]/10'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
+          <div className="text-center mb-8">
+            <h2 className="mb-4">{t.cultural.coopTitle}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">{t.cultural.coopSubtitle}</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {cooperationCards.map((card) => (
+              <div key={card.id} className="bg-white rounded-xl overflow-hidden shadow-md">
+                <div style={{ height: '6px', background: card.color }} />
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="mb-2">{card.title}</h3>
+                    <span
+                      className="text-xs px-3 py-1 rounded-full"
+                      style={{ background: card.badgeBg, color: card.color }}
+                    >
+                      {card.badge}
+                    </span>
+                  </div>
+                  <div
+                    className="text-2xl mb-3"
+                    style={{ color: card.color, fontWeight: 600, lineHeight: 1.35 }}
+                  >
+                    {card.highlight}
+                  </div>
+                  <p className="text-gray-600 text-sm mb-5">{card.description}</p>
+                  <p
+                    className="text-gray-500 text-xs leading-relaxed"
+                    style={{ marginTop: '-8px', marginBottom: '16px' }}
+                  >
+                    {card.note}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {card.steps.map((step, i) => (
+                      <Fragment key={step}>
+                        {i > 0 && <span className="text-gray-400">→</span>}
+                        <span className="bg-[#F5F5F7] text-[#2C2C2C] px-3 py-2 rounded-lg text-sm">
+                          {step}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Products Grid */}
-      <section className="py-20 bg-[#FAFAFA]">
+      {/* Cooperation Models Detail */}
+      <section className="cm-sec">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredProducts.map((product, index) => {
-              const ProductWrapper = product.link ? Link : 'div';
-              const wrapperProps = product.link ? { to: product.link } : {};
-              
-              return (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
-                >
-                  <ProductWrapper {...wrapperProps} className={product.link ? 'block' : ''}>
-                    <div className="relative h-64 overflow-hidden">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      {product.link && (
-                        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                          <span className="bg-white/90 text-[#FF7A30] px-6 py-2 rounded-full">
-                            查看详情
-                          </span>
+          <div className="cm-head">
+            <div className="cm-eyebrow">{t.cultural.modelsEyebrow}</div>
+            <h2>{t.cultural.modelsTitle}</h2>
+            <div className="cm-sub">{t.cultural.modelsSub}</div>
+            <div className="cm-idx">{t.cultural.modelsIdx}</div>
+          </div>
+          <div>
+            {cooperationModels.map((model) => (
+              <div className="cm-row" key={model.num}>
+                <div>
+                  <div className="cm-num">{model.num}</div>
+                  <div className="cm-name">{model.name}</div>
+                  <div className="cm-tag" style={{ color: model.color }}>
+                    {model.tag}
+                  </div>
+                  <div className="cm-bar" style={{ background: model.color }} />
+                </div>
+                <div>
+                  <div className="cm-lead">{model.lead}</div>
+                  <div className="cm-items">
+                    {model.items.map((item) => (
+                      <div className="cm-item" key={item.k}>
+                        <div className="cm-k" style={{ color: model.color }}>
+                          {item.k}
                         </div>
-                      )}
-                    </div>
-                    <div className="p-6">
-                      <h3 className="mb-2">{product.name}</h3>
-                      <p className="text-gray-600 text-sm">{product.description}</p>
-                    </div>
-                  </ProductWrapper>
-                </motion.div>
-              );
-            })}
+                        <div className="cm-v">{item.v}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Product Catalog Jump */}
+      <section className="jump-sec">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="jump-inner">
+            <div>
+              <div className="jump-eyebrow">{t.cultural.jumpEyebrow}</div>
+              <div className="jump-title">{t.cultural.jumpTitle}</div>
+              <div className="jump-desc">{t.cultural.jumpDesc}</div>
+            </div>
+            <Link className="jump-btn" to="/cultural-creative-order">
+              {t.cultural.jumpBtn}
+              <ArrowRight />
+            </Link>
           </div>
         </div>
       </section>
@@ -244,7 +288,6 @@ export function CulturalCreative() {
                     <span className="text-2xl">{process.step}</span>
                   </div>
                   <h4 className="mb-2">{process.title}</h4>
-                  <p className="text-gray-600 text-sm">{process.description}</p>
                 </div>
                 {index < designProcess.length - 1 && (
                   <div className="hidden lg:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-[#FF7A30] to-[#00B894] opacity-30" />
