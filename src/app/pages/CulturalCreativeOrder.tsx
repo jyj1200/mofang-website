@@ -1,13 +1,26 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { CheckCircle, Package, Palette, Cog, Truck, Loader2 } from 'lucide-react';
+import { CheckCircle, Package, Palette, Cog, Truck, Loader2, Funnel } from 'lucide-react';
 import { PageEnding } from '../components/PageEnding';
 import { SEOHead } from '../components/SEOHead';
 import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
-import festivalGiftImage from 'figma:asset/676d57d0fd55e705c39fc38f4335eadea8330621.png';
-import scenicSouvenirImage from 'figma:asset/b35557f19bb0942c4c84875a0d5c72304ebb8567.png';
+import ceramicProductImage from 'figma:asset/fddeea5dcda6ac6afe89d3ac32d79e9a4f40a81c.png';
+import penHolderImage from '../imports/无手机支架笔筒渲染.bip.290.png';
+import candleHolderImage from '../imports/燭臺效果圖01.png';
+import heritageCraftImage from '../../imports/_____03.png';
+import smartElectronicsImage from '../../imports/CTA___AI________.png';
+
+interface CatalogProduct {
+  id: number;
+  name: string;
+  categories: string[];
+  image: string | null;
+  description: string;
+  link?: string;
+}
 
 export function CulturalCreativeOrder() {
   const { language } = useLanguage();
@@ -29,6 +42,7 @@ export function CulturalCreativeOrder() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
+  const [activeFilter, setActiveFilter] = useState('all');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,6 +104,68 @@ export function CulturalCreativeOrder() {
     });
   };
 
+  const categories = [
+    { id: 'all', label: t.filterAll },
+    { id: 'gift', label: t.filterGift },
+    { id: 'derivative', label: t.filterDerivative },
+    { id: 'custom', label: t.filterCustom },
+    { id: 'cultural-tourism', label: t.filterCulturalTourism },
+    { id: 'heritage', label: t.filterHeritage },
+    { id: 'electronics', label: t.filterElectronics },
+  ];
+
+  const products: CatalogProduct[] = [
+    {
+      id: 1,
+      name: t.product1Name,
+      categories: ['gift', 'custom'],
+      image: ceramicProductImage,
+      description: t.product1Desc,
+    },
+    {
+      id: 2,
+      name: t.product2Name,
+      categories: ['derivative', 'gift'],
+      image: null,
+      description: t.product2Desc,
+    },
+    {
+      id: 3,
+      name: t.product3Name,
+      categories: ['cultural-tourism', 'gift'],
+      image: penHolderImage,
+      description: t.product3Desc,
+      link: '/cultural-products',
+    },
+    {
+      id: 4,
+      name: t.product4Name,
+      categories: ['custom', 'derivative'],
+      image: candleHolderImage,
+      description: t.product4Desc,
+    },
+    {
+      id: 5,
+      name: t.product5Name,
+      categories: ['heritage', 'custom'],
+      image: heritageCraftImage,
+      description: t.product5Desc,
+      link: '/heritage-craft',
+    },
+    {
+      id: 6,
+      name: t.product6Name,
+      categories: ['electronics', 'gift'],
+      image: smartElectronicsImage,
+      description: t.product6Desc,
+    },
+  ];
+
+  const filteredProducts =
+    activeFilter === 'all'
+      ? products
+      : products.filter((p) => p.categories.includes(activeFilter));
+
   const process = [
     {
       icon: <Package size={32} />,
@@ -114,30 +190,6 @@ export function CulturalCreativeOrder() {
       title: isZh ? '批量生产' : 'Production',
       description: isZh ? '质量把控，按时交付成品' : 'Quality control with on-time delivery',
       color: '#FF7A30',
-    },
-  ];
-
-  const caseExamples = [
-    {
-      name: isZh ? '企业年会礼品' : 'Corporate Annual Meeting Gifts',
-      description: isZh
-        ? '某科技公司定制500套主题礼盒，融合企业VI与文化元素'
-        : 'A 500-set themed gift box for a tech company, blending corporate VI with cultural elements',
-      image: 'https://images.unsplash.com/photo-1625552187571-7ee60ac43d2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBnaWZ0fGVufDF8fHx8MTc2NTQzNTEzNHww&ixlib=rb-4.1.0&q=80&w=1080',
-    },
-    {
-      name: isZh ? '景区纪念品系列' : 'Scenic Spot Souvenir Series',
-      description: isZh
-        ? '为某5A景区设计10款文创衍生品，体现地域文化特色'
-        : 'Ten cultural derivatives designed for a 5A scenic area, reflecting local culture',
-      image: scenicSouvenirImage,
-    },
-    {
-      name: isZh ? '节日限定礼盒' : 'Festival Limited Gift Box',
-      description: isZh
-        ? '中秋主题茶具套装，融合传统工艺与现代设计'
-        : 'A Mid-Autumn tea set combining traditional craftsmanship and modern design',
-      image: festivalGiftImage,
     },
   ];
 
@@ -214,43 +266,108 @@ export function CulturalCreativeOrder() {
         </div>
       </section>
 
-      {/* Case Examples */}
-      <section className="py-20 bg-[#F5F5F7]">
+      {/* Category Filter */}
+      <section className="py-8 bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="mb-4">{t.caseTitle}</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              {t.caseDesc}
-            </p>
-          </motion.div>
+          <div className="flex items-center justify-between flex-wrap gap-4">
+            <div className="flex items-center gap-2 text-gray-600">
+              <Funnel size={20} />
+              <span>{t.filterLabel}</span>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveFilter(cat.id)}
+                  className={`px-4 py-2 rounded-lg transition-colors ${
+                    activeFilter === cat.id
+                      ? 'bg-[#FF7A30] text-white'
+                      : 'bg-[#F5F5F7] text-[#2C2C2C] hover:bg-[#FF7A30]/10'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {caseExamples.map((example, index) => (
+      {/* Product Catalog */}
+      <section className="py-20 bg-[#FAFAFA]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {filteredProducts.map((product, index) => (
               <motion.div
-                key={index}
+                key={product.id}
                 initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow"
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group"
               >
-                <div className="relative h-56">
-                  <img
-                    src={example.image}
-                    alt={example.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-6">
-                  <h4 className="mb-2">{example.name}</h4>
-                  <p className="text-gray-600 text-sm">{example.description}</p>
-                </div>
+                {(() => {
+                  const cardContent = (
+                    <>
+                      <div className="relative h-64 overflow-hidden">
+                        {product.image ? (
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div
+                            style={{
+                              height: '100%',
+                              background: 'linear-gradient(135deg,#8B9D83,#9CAA8F)',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              color: '#fff',
+                              textAlign: 'center',
+                            }}
+                          >
+                            <span style={{ fontSize: 24, fontWeight: 600, marginBottom: 8 }}>
+                              {t.product2PlaceholderTitle}
+                            </span>
+                            <span style={{ fontSize: 14, opacity: 0.92 }}>
+                              {t.product2PlaceholderSub}
+                            </span>
+                            <span style={{ fontSize: 12, opacity: 0.75, marginTop: 16 }}>
+                              {t.product2PlaceholderNote}
+                            </span>
+                          </div>
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                        {product.link && (
+                          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span className="bg-white/90 text-[#FF7A30] px-6 py-2 rounded-full">
+                              {t.viewDetails}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                      <div className="p-6">
+                        <h3 className="mb-2">{product.name}</h3>
+                        <p
+                          className="text-gray-600 text-sm"
+                          style={product.id === 2 ? { marginTop: 8 } : undefined}
+                        >
+                          {product.description}
+                        </p>
+                      </div>
+                    </>
+                  );
+
+                  return product.link ? (
+                    <Link to={product.link} className="block">
+                      {cardContent}
+                    </Link>
+                  ) : (
+                    <div>{cardContent}</div>
+                  );
+                })()}
               </motion.div>
             ))}
           </div>
