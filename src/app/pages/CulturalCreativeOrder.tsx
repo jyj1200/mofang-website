@@ -4,7 +4,6 @@ import { motion } from 'motion/react';
 import { CheckCircle, Package, Palette, Cog, Truck, Loader2, Funnel } from 'lucide-react';
 import { PageEnding } from '../components/PageEnding';
 import { SEOHead } from '../components/SEOHead';
-import { projectId, publicAnonKey } from '../utils/supabase/info';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../locales/translations';
 import ceramicProductImage from 'figma:asset/fddeea5dcda6ac6afe89d3ac32d79e9a4f40a81c.png';
@@ -51,19 +50,15 @@ export function CulturalCreativeOrder() {
     setStatusMessage('');
 
     try {
-      const response = await fetch(
-        `https://${projectId}.supabase.co/functions/v1/make-server-3f503f37/submit-cultural-inquiry`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${publicAnonKey}`,
-          },
-          body: JSON.stringify(formData),
-        }
-      );
+      const response = await fetch('/api/submit-inquiry', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ type: 'cultural', ...formData }),
+      });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
 
       if (response.ok && result.success) {
         setSubmitStatus('success');
